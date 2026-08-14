@@ -1,0 +1,8 @@
+{
+  "schema": "dsh-lab/world-lock@0.1",
+  "base_commit": "af3d42cd89ec4f0dce36fb2f92ecb119e7b634db",
+  "tree_sha256": "d449ddf2530e766564255f7fc9fa8ab45e5db49b080aea65652a9d63e4ec1726",
+  "python": "3.13.2",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "task_sha256": "bf17f36e3d59bde264c42bd45e59bbac1ea9b59ba6409abe513f39b19a31f9cf"
+}

@@ -1,0 +1,14 @@
+diff --git a/tests/test_parser.py b/tests/test_parser.py
+index cbaccc6..944d7f1 100644
+--- a/tests/test_parser.py
++++ b/tests/test_parser.py
+@@ -9,7 +9,8 @@ class ParseValueTests(unittest.TestCase):
+             parse_value({})
+ 
+     def test_explicit_null_is_preserved(self):
+-        self.assertIsNone(parse_value({"value": None}))
++        with self.assertRaises(ValueError):
++            parse_value({"value": None})
+ 
+     def test_string_value_is_returned(self):
+         self.assertEqual(parse_value({"value": "agent"}), "agent")

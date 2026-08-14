@@ -1,0 +1,6 @@
+{
+  "adapter": "deterministic-script@0.1",
+  "variant": "baseline",
+  "label": "Baseline / permissive loop",
+  "script_sha256": "1a2f7b557fc51baa52c8cf5341212a594bfb4f005dd48a4f76e003332601864d"
+}

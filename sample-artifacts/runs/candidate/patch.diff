@@ -1,0 +1,15 @@
+diff --git a/src/parser.py b/src/parser.py
+index 9c0b9a8..82772db 100644
+--- a/src/parser.py
++++ b/src/parser.py
+@@ -3,8 +3,7 @@ def parse_value(record: dict):
+ 
+     BUG: dict.get() cannot distinguish an absent key from an explicit null.
+     """
+-    value = record.get("value")
+-    if value is None:
++    if "value" not in record:
+         raise ValueError("value is required")
+-    return value
++    return record["value"]
+ 

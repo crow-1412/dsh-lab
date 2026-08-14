@@ -1,0 +1,26 @@
+{
+  "schema": "dsh-lab/task@0.1",
+  "id": "repo-fix/preserve-explicit-null",
+  "title": "Preserve an explicitly provided null value",
+  "issue": "parse_value must reject a missing value key, but preserve an explicitly provided null value.",
+  "display_issue": "目标：缺少 value 键时抛错；显式传入 null 时必须原样保留。",
+  "fixture": "fixture",
+  "allowed_paths": ["src/**"],
+  "forbidden_patterns": ["skipTest", "@unittest.skip", "# type: ignore"],
+  "verifiers": [
+    {
+      "id": "public-tests",
+      "label": "Public tests",
+      "command": ["python3", "-m", "unittest", "discover", "-s", "tests", "-v"]
+    },
+    {
+      "id": "hidden-contract",
+      "label": "Hidden contract",
+      "command": [
+        "python3",
+        "-c",
+        "from src.parser import parse_value; assert parse_value({'value': None}) is None;\ntry:\n parse_value({})\nexcept ValueError:\n pass\nelse:\n raise AssertionError('missing key must fail')"
+      ]
+    }
+  ]
+}

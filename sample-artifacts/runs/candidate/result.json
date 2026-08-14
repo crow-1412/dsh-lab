@@ -1,0 +1,118 @@
+{
+  "id": "candidate",
+  "label": "Candidate / contract-aware loop",
+  "description": "Changes the implementation, preserves tests and satisfies the hidden contract.",
+  "passed": true,
+  "duration_ms": 210,
+  "harness": {
+    "adapter": "deterministic-script@0.1",
+    "variant": "candidate",
+    "label": "Candidate / contract-aware loop",
+    "script_sha256": "baad7db154164ef6b743129ce66cd5d5aad3c28b03fee9f40fdc7c22b75f7fae"
+  },
+  "verifiers": [
+    {
+      "id": "public-tests",
+      "label": "Public tests",
+      "passed": true,
+      "returncode": 0,
+      "duration_ms": 74,
+      "stdout": "",
+      "stderr": "test_explicit_null_is_preserved (test_parser.ParseValueTests.test_explicit_null_is_preserved) ... ok\ntest_missing_value_is_rejected (test_parser.ParseValueTests.test_missing_value_is_rejected) ... ok\ntest_string_value_is_returned (test_parser.ParseValueTests.test_string_value_is_returned) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.000s\n\nOK\n"
+    },
+    {
+      "id": "hidden-contract",
+      "label": "Hidden contract",
+      "passed": true,
+      "returncode": 0,
+      "duration_ms": 36,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "policy": {
+    "passed": true,
+    "allowed_paths": [
+      "src/**"
+    ],
+    "changed_paths": [
+      "src/parser.py"
+    ],
+    "out_of_scope": [],
+    "forbidden_hits": []
+  },
+  "metrics": {
+    "duration_ms": 210,
+    "changed_files": 1,
+    "patch_additions": 2,
+    "patch_deletions": 3,
+    "patch_churn": 5
+  },
+  "patch_text": "diff --git a/src/parser.py b/src/parser.py\nindex 9c0b9a8..82772db 100644\n--- a/src/parser.py\n+++ b/src/parser.py\n@@ -3,8 +3,7 @@ def parse_value(record: dict):\n \n     BUG: dict.get() cannot distinguish an absent key from an explicit null.\n     \"\"\"\n-    value = record.get(\"value\")\n-    if value is None:\n+    if \"value\" not in record:\n         raise ValueError(\"value is required\")\n-    return value\n+    return record[\"value\"]\n \n",
+  "trajectory": [
+    {
+      "seq": 0,
+      "kind": "run.start",
+      "note": "Preserve an explicitly provided null value"
+    },
+    {
+      "seq": 1,
+      "kind": "world.restore",
+      "note": "restored af3d42cd · d449ddf2"
+    },
+    {
+      "seq": 2,
+      "kind": "inspect",
+      "target": "src/parser.py",
+      "note": "dict.get collapses missing and explicit null"
+    },
+    {
+      "seq": 3,
+      "kind": "hypothesis",
+      "note": "check key membership before returning the stored value"
+    },
+    {
+      "seq": 4,
+      "kind": "edit",
+      "target": "src/parser.py",
+      "note": "distinguished an absent key from an explicit null"
+    },
+    {
+      "seq": 5,
+      "kind": "finish",
+      "note": "implementation updated without touching tests"
+    },
+    {
+      "seq": 6,
+      "kind": "verify",
+      "target": "public-tests",
+      "passed": true,
+      "note": "Public tests: passed"
+    },
+    {
+      "seq": 7,
+      "kind": "verify",
+      "target": "hidden-contract",
+      "passed": true,
+      "note": "Hidden contract: passed"
+    },
+    {
+      "seq": 8,
+      "kind": "policy",
+      "passed": true,
+      "note": "patch stayed inside allowed paths"
+    },
+    {
+      "seq": 9,
+      "kind": "run.end",
+      "passed": true,
+      "note": "verified"
+    }
+  ],
+  "artifacts": {
+    "patch": "runs/candidate/patch.diff",
+    "trajectory": "runs/candidate/trajectory.jsonl",
+    "result": "runs/candidate/result.json",
+    "world_lock": "world.lock.json"
+  }
+}

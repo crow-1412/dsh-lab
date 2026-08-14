@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+build/
+dist/
+*.egg-info/
+/demo-artifacts/
+/dsh-lab-demo.html
+/runs/
+/latest-report.html
+sample-artifacts/base-repo/
+sample-artifacts/runs/*/worktree/

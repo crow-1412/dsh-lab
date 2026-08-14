@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dsh-lab"
+version = "0.1.0"
+description = "A reproducible, forkable and regression-ready harness experiment lab for DeepSeek Harness."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "crow-1412" }]
+keywords = ["deepseek", "agent", "harness", "evaluation", "regression-testing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://crow-1412.github.io/dsh-lab/"
+Repository = "https://github.com/crow-1412/dsh-lab"
+Issues = "https://github.com/crow-1412/dsh-lab/issues"
+Changelog = "https://github.com/crow-1412/dsh-lab/blob/main/CHANGELOG.md"
+
+[project.scripts]
+dsh-lab = "dsh_lab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dsh_lab*"]

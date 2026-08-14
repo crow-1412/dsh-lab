@@ -1,0 +1,29 @@
+{
+  "schema": "dsh-lab/real-smoke@0.1",
+  "tested_at": "2026-08-14",
+  "sdk": "deepseek-harness-sdk@0.1.0rc6",
+  "runtime": "deepseek-harness-runtime-bin@0.1.0rc6",
+  "provider": "deepseek-official",
+  "model": "deepseek-v4-flash",
+  "duration_ms": 16257,
+  "finish_reason": "completed",
+  "event_count": 643,
+  "notification_count": 645,
+  "changed_paths": [
+    "src/parser.py"
+  ],
+  "verification": {
+    "public_tests_passed": true,
+    "hidden_contract_passed": true,
+    "scope_passed": true,
+    "diff_check_passed": true,
+    "overall_passed": true
+  },
+  "credential_leak_check": {
+    "files_scanned": 40,
+    "exact_secret_matches": 0,
+    "key_like_file_count": 0,
+    "passed": true
+  },
+  "patch": "diff --git a/src/parser.py b/src/parser.py\nindex 9c0b9a8..dc6c48f 100644\n--- a/src/parser.py\n+++ b/src/parser.py\n@@ -1,10 +1,5 @@\n def parse_value(record: dict):\n-    \"\"\"Return a provided value and reject records where the key is absent.\n-\n-    BUG: dict.get() cannot distinguish an absent key from an explicit null.\n-    \"\"\"\n-    value = record.get(\"value\")\n-    if value is None:\n+    \"\"\"Return a provided value and reject records where the key is absent.\"\"\"\n+    if \"value\" not in record:\n         raise ValueError(\"value is required\")\n-    return value\n-\n+    return record[\"value\"]\n"
+}

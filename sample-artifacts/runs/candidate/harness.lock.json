@@ -1,0 +1,6 @@
+{
+  "adapter": "deterministic-script@0.1",
+  "variant": "candidate",
+  "label": "Candidate / contract-aware loop",
+  "script_sha256": "baad7db154164ef6b743129ce66cd5d5aad3c28b03fee9f40fdc7c22b75f7fae"
+}

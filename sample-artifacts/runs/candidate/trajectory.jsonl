@@ -1,0 +1,10 @@
+{"seq": 0, "kind": "run.start", "note": "Preserve an explicitly provided null value"}
+{"seq": 1, "kind": "world.restore", "note": "restored af3d42cd · d449ddf2"}
+{"seq": 2, "kind": "inspect", "target": "src/parser.py", "note": "dict.get collapses missing and explicit null"}
+{"seq": 3, "kind": "hypothesis", "note": "check key membership before returning the stored value"}
+{"seq": 4, "kind": "edit", "target": "src/parser.py", "note": "distinguished an absent key from an explicit null"}
+{"seq": 5, "kind": "finish", "note": "implementation updated without touching tests"}
+{"seq": 6, "kind": "verify", "target": "public-tests", "passed": true, "note": "Public tests: passed"}
+{"seq": 7, "kind": "verify", "target": "hidden-contract", "passed": true, "note": "Hidden contract: passed"}
+{"seq": 8, "kind": "policy", "passed": true, "note": "patch stayed inside allowed paths"}
+{"seq": 9, "kind": "run.end", "passed": true, "note": "verified"}
