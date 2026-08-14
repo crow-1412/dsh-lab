@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dsh-lab"
-version = "0.1.0"
+version = "0.1.1"
 description = "A reproducible, forkable and regression-ready harness experiment lab for DeepSeek Harness."
 readme = "README.md"
 requires-python = ">=3.10"
