@@ -2,12 +2,14 @@ __pycache__/
 *.py[cod]
 .DS_Store
 .venv/
+.dsh-lab/
 build/
 dist/
 *.egg-info/
 /demo-artifacts/
 /dsh-lab-demo.html
 /runs/
+/work/
 /latest-report.html
 sample-artifacts/base-repo/
 sample-artifacts/runs/*/worktree/
